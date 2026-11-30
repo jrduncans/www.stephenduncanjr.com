@@ -48,6 +48,10 @@ jobs:
 
       - name: Run hk checks
         run: hk check --all --github-annotations
+        env:
+          # pinact looks up each action's commit hash through the GitHub API;
+          # without a token it shares the runner IP's 60-requests-per-hour limit.
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build production site
         run: bundle exec jekyll build --destination ./_site
