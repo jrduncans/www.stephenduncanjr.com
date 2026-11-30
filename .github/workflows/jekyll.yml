@@ -47,7 +47,7 @@ jobs:
         run: bundle install --jobs 4
 
       - name: Run hk checks
-        run: hk check --all
+        run: hk check --all --github-annotations
 
       - name: Build production site
         run: bundle exec jekyll build --destination ./_site
