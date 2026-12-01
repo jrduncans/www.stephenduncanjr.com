@@ -1,0 +1,11 @@
+# Settings for typos (run by hk on code only; see hk.pkl).
+
+[default]
+# Google's site verification token is random text.
+extend-ignore-re = ['name="google-site-verification" content="[^"]*"']
+
+[default.extend-words]
+# Rouge's CSS class for decorator names.
+nd = "nd"
+# The open(2) flag, as in File::WRONLY.
+WRONLY = "WRONLY"
