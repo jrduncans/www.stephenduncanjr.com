@@ -61,7 +61,6 @@ local linters = new Mapping<String, Step> {
 
   // GitHub Actions
   ["jactionlint"] = Builtins.jactionlint
-  ["pinact"] = Builtins.pinact
 
   // Tool config
   ["mise"] = Builtins.mise
