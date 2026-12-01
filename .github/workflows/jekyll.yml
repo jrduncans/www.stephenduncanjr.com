@@ -39,6 +39,9 @@ jobs:
         with:
           version: 2026.12.0
 
+      - name: Verify mise.lock covers every tool and platform
+        run: mise lock --check
+
       - name: Cache gems
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -47,6 +50,9 @@ jobs:
 
       - name: Install gems
         run: bundle install --jobs 4
+
+      - name: Validate hk configuration
+        run: hk validate
 
       - name: Run hk checks
         run: hk check --all --no-fail-fast --github-annotations
