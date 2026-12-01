@@ -43,13 +43,13 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: vendor/bundle
-          key: gems-${{ runner.os }}-${{ hashFiles('mise.toml', 'Gemfile.lock') }}
+          key: gems-${{ runner.os }}-${{ hashFiles('mise.toml', 'mise.lock', 'Gemfile.lock') }}
 
       - name: Install gems
         run: bundle install --jobs 4
 
       - name: Run hk checks
-        run: hk check --all --github-annotations
+        run: hk check --all --no-fail-fast --github-annotations
         env:
           # pinact looks up each action's commit hash through the GitHub API;
           # without a token it shares the runner IP's 60-requests-per-hour limit.

@@ -1,4 +1,5 @@
 amends "hk:/Config.pkl"
+
 import "hk:/Builtins.pkl"
 // Using a coding agent? See https://hk.jdx.dev/agents
 
@@ -7,10 +8,12 @@ import "hk:/Builtins.pkl"
 // styles, CI and tool config). Posts, pages and other content are not linted yet.
 
 // Ruby scripts in bin/ have no extension, so name them alongside the .rb files.
-local rubyFiles = List("**/*.rb", "Gemfile", "bin/check-current-posts", "bin/new-post", "bin/publish-post")
+local rubyFiles =
+  List("**/*.rb", "Gemfile", "bin/check-current-posts", "bin/new-post", "bin/publish-post")
 
 // Files where whitespace hygiene applies. Vendored legacy JS in scripts/ is left alone.
-local codeFiles = List(
+local codeFiles =
+  List(
     "bin/**",
     "_plugins/**",
     "_layouts/**",
@@ -22,56 +25,73 @@ local codeFiles = List(
     "Gemfile",
     "_config.yml",
     "*.toml",
-    "*.pkl"
-)
+    "*.pkl",
+  )
 
-local linters = new Mapping {
-    // File hygiene, limited to code
-    ["trailing_whitespace"] = (Builtins.trailing_whitespace) { glob = codeFiles }
-    ["newlines"] = (Builtins.newlines) { glob = codeFiles }
-    ["mixed_line_ending"] = (Builtins.mixed_line_ending) { glob = codeFiles }
-    ["check_merge_conflict"] = Builtins.check_merge_conflict
-    ["check_executables_have_shebangs"] = (Builtins.check_executables_have_shebangs) { glob = "bin/**" }
-    ["check_shebang_scripts_are_executable"] = (Builtins.check_shebang_scripts_are_executable) { glob = "bin/**" }
+local linters = new Mapping<String, Step> {
+  // File hygiene, limited to code
+  ["trailing_whitespace"] = (Builtins.trailing_whitespace) { glob = codeFiles }
+  ["newlines"] = (Builtins.newlines) { glob = codeFiles }
+  ["mixed_line_ending"] = (Builtins.mixed_line_ending) { glob = codeFiles }
+  ["byte_order_marker"] = (Builtins.byte_order_marker) { glob = codeFiles }
+  ["check_merge_conflict"] = Builtins.check_merge_conflict
+  ["check_case_conflict"] = Builtins.check_case_conflict
+  ["check_symlinks"] = Builtins.check_symlinks
+  ["check_executables_have_shebangs"] = (Builtins.check_executables_have_shebangs) {
+    glob = "bin/**"
+  }
+  ["check_shebang_scripts_are_executable"] = (Builtins.check_shebang_scripts_are_executable) {
+    glob = "bin/**"
+  }
 
-    // Secrets
-    ["gitleaks"] = (Builtins.gitleaks) { scan = "staged" }
+  // Secrets and spelling (spelling limited to code, like the hygiene steps)
+  ["gitleaks"] = (Builtins.gitleaks) { scan = "staged" }
+  ["typos"] = (Builtins.typos) { glob = codeFiles }
 
-    // Ruby: Standard (RuboCop with a fixed style), run through the bundle.
-    ["standard_rb"] = (Builtins.standard_rb) {
-        glob = rubyFiles
-        check = new CommandSpec { command = "bundle exec standardrb {{files}}"; effect = "read" }
-        fix = new CommandSpec { command = "bundle exec standardrb --fix {{files}}"; effect = "write" }
+  // Ruby: Standard (RuboCop with a fixed style), run through the bundle.
+  ["standard_rb"] = (Builtins.standard_rb) {
+    glob = rubyFiles
+    check = new CommandSpec { command = "bundle exec standardrb {{files}}"; effect = "read" }
+    fix = new CommandSpec { command = "bundle exec standardrb --fix {{files}}"; effect = "write" }
+  }
+
+  // Shell
+  ["shellcheck"] = Builtins.shellcheck
+  ["shfmt"] = Builtins.shfmt
+
+  // GitHub Actions
+  ["jactionlint"] = Builtins.jactionlint
+  ["pinact"] = Builtins.pinact
+
+  // Tool config
+  ["mise"] = Builtins.mise
+  // Plain pkl can't resolve the hk: URIs above, so hand them to `hk read`.
+  ["pkl"] = (Builtins.pkl) {
+    check {
+      command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null"
     }
-
-    // Shell
-    ["shellcheck"] = Builtins.shellcheck
-    ["shfmt"] = Builtins.shfmt
-
-    // GitHub Actions
-    ["jactionlint"] = Builtins.jactionlint
-    ["pinact"] = Builtins.pinact
-
-    // Tool config
-    // Plain pkl can't resolve the hk: URIs above, so hand them to `hk read`.
-    ["pkl"] = (Builtins.pkl) {
-        check {
-            command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null"
-        }
-    }
+  }
+  ["pkl_format"] = Builtins.pkl_format
 }
 
 steps = linters
 
 hooks {
-    ["pre-push"] {
-        steps {
-            // The full production build plus URL-compatibility checks.
-            // The glob matches every file, so it is skipped when no files are pushed (remote branch deletion).
-            ["check_site"] = new Step {
-                glob = "**/*"
-                check = new CommandSpec { command = "bundle exec bin/check-site"; effect = "read" }
-            }
-        }
+  // Keeps the top-level steps; this one only makes sense for a commit, so
+  // `hk check` and CI (which runs on main) skip it.
+  ["pre-commit"] {
+    steps {
+      ["no_commit_to_branch"] = Builtins.no_commit_to_branch
     }
+  }
+  ["pre-push"] {
+    steps {
+      // The full production build plus URL-compatibility checks.
+      // The glob matches every file, so it is skipped when no files are pushed (remote branch deletion).
+      ["check_site"] = new Step {
+        glob = "**/*"
+        check = new CommandSpec { command = "bundle exec bin/check-site"; effect = "read" }
+      }
+    }
+  }
 }
