@@ -19,3 +19,42 @@ lockfile = true
 lockfile_platforms = ["linux-x64", "macos-arm64"]
 # Use prebuilt Ruby binaries instead of compiling, locally and in CI.
 ruby.compile = false
+
+# Run `mise tasks` to list these, and `mise run <task>` to run one. Arguments
+# after `--` go on to the underlying command: `mise run serve -- --port 4001`.
+
+[tasks.setup]
+description = "Install tools, gems and git hooks (run once after cloning)"
+run = ["mise install", "bundle install", "hk install"]
+
+[tasks.serve]
+description = "Preview the site with drafts and live reload"
+run = "bundle exec jekyll serve --drafts --livereload"
+
+[tasks.build]
+description = "Build the production site into _site"
+env = { JEKYLL_ENV = "production" }
+run = "bundle exec jekyll build --destination ./_site"
+
+[tasks.check-site]
+description = "Production build plus URL-compatibility checks"
+run = "bundle exec bin/check-site"
+
+[tasks.check]
+description = "Everything CI verifies: lock, lint and site checks"
+run = [
+  "mise lock --check",
+  "hk validate",
+  "hk check --all --no-fail-fast",
+  "bundle exec bin/check-site",
+]
+
+[tasks.new-post]
+description = "Create a draft from a title"
+usage = 'arg "<title>" help="Post title, e.g. A durable title"'
+run = 'bin/new-post "$usage_title"'
+
+[tasks.publish-post]
+description = "Move a draft into _posts with a publication date"
+usage = 'arg "<slug>" help="Draft slug, e.g. a-durable-title"'
+run = 'bin/publish-post "$usage_slug"'
