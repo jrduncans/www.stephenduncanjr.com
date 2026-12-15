@@ -10,15 +10,29 @@ single version source for local work and CI (the Gemfile reads its Ruby version
 from there). Install them, the locked gems, and the git hooks with:
 
 ```sh
-mise install
-bundle install
-hk install
+mise run setup
 ```
 
 [hk](https://hk.jdx.dev) runs the linters in `hk.pkl` on commit and the full
 site check on push. They cover the scripts, plugins, templates, styles and CI
 config, not post content. Run them by hand with `hk check --all`, or apply
 automatic fixes with `hk fix --all`.
+
+## Tasks
+
+Everyday commands are mise tasks defined in `mise.toml`; `mise tasks` lists
+them. Arguments after `--` go on to the underlying command, for example
+`mise run serve -- --port 4001`. CI runs the same tasks.
+
+| Task | What it does |
+| --- | --- |
+| `mise run setup` | Install tools, gems and git hooks (once after cloning) |
+| `mise run serve` | Preview the site with drafts and live reload |
+| `mise run build` | Build the production site into `_site` |
+| `mise run check-site` | Production build plus URL-compatibility checks |
+| `mise run check` | Everything CI verifies: lock check, hk validate and check, and `check-site` |
+| `mise run new-post "Title"` | Create a draft from a title |
+| `mise run publish-post slug` | Move a draft into `_posts/` with a publication date |
 
 ## Authoring a post
 
@@ -27,7 +41,7 @@ will not overwrite a draft, and also refuses a slug already used by a published
 post:
 
 ```sh
-bin/new-post "A durable title"
+mise run new-post "A durable title"
 ```
 
 Edit the resulting `_drafts/a-durable-title.md`. Add a concise `description`
@@ -43,7 +57,7 @@ puts "Hello, world!"
 Preview the site, including drafts, at the local address Jekyll prints:
 
 ```sh
-bundle exec jekyll serve --drafts --livereload
+mise run serve
 ```
 
 When the draft is ready, publish it using its slug. This adds a timezone-aware
@@ -51,7 +65,7 @@ publication date, moves it into `_posts/`, and preserves the explicit
 `/posts/<slug>/` permalink:
 
 ```sh
-bin/publish-post a-durable-title
+mise run publish-post a-durable-title
 ```
 
 The published front matter schema is:
@@ -69,14 +83,14 @@ Tags are optional. Check the production build and compatibility rules before
 committing, then publish by pushing the owned blog version to `main`:
 
 ```sh
-mise exec -- bundle exec bin/check-site
+mise run check
 git add _posts README.md
 git commit -m "Publish a durable title"
 git push origin main
 ```
 
 To correct a published post, edit its Markdown file in `_posts/`, preview and
-run `mise exec -- bundle exec bin/check-site` again. Keep its `permalink`
+run `mise run check` again. Keep its `permalink`
 unchanged—even when its title changes—so existing links continue to work. Do
 not automate or publish a LinkedIn adaptation before or instead of the owned
 blog version.
