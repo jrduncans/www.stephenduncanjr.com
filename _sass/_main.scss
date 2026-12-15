@@ -615,35 +615,68 @@ hr {
 }
 
 .site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
   padding: var(--space-4) 0 var(--space-5);
   color: var(--color-muted);
   font-size: 0.9rem;
 }
 
-.site-footer__links {
+.site-footer__site {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
-  margin: 0;
+}
+
+.site-footer__site a {
+  color: inherit;
+}
+
+.site-footer__site .site-footer__primary {
+  color: var(--color-text);
+  font-weight: 650;
+}
+
+/* Icon-only profile links, matching the style on jrduncans.com. */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0 -0.5rem;
   padding: 0;
   list-style: none;
 }
 
-.site-footer__links li {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
+.social-links li {
   margin: 0;
 }
 
-.site-footer__links li + li::before {
-  content: "·";
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: var(--color-muted);
+  transition: color 120ms ease, background-color 120ms ease;
 }
 
-.site-footer__primary {
+.social-links a:hover {
   color: var(--color-text);
-  font-weight: 650;
+  background: var(--color-surface-muted);
+}
+
+.social-links a:focus-visible {
+  outline-offset: 0;
+}
+
+.social-links svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
 }
 
 /* Preserve the old writing pages' content while giving their internal labels
@@ -718,12 +751,6 @@ hr {
 
   .empty-state {
     padding: var(--space-4);
-  }
-}
-
-@media (max-width: 24rem) {
-  .site-footer__links li + li::before {
-    content: none;
   }
 }
 
