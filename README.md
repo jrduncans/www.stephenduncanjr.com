@@ -13,9 +13,9 @@ from there). Install them, the locked gems, and the git hooks with:
 mise run setup
 ```
 
-[hk](https://hk.jdx.dev) runs the linters in `hk.pkl` on commit and the full
-site check on push. They cover the scripts, plugins, templates, styles and CI
-config, not post content. Run them by hand with `hk check --all`, or apply
+[hk](https://hk.jdx.dev) runs the linters in `hk.pkl` on commit, and a secret
+scan and the full site check on push. The linters cover the scripts, plugins,
+templates, styles and CI config, not post content. Run them by hand with `hk check --all`, or apply
 automatic fixes with `hk fix --all`.
 
 ## Tasks
