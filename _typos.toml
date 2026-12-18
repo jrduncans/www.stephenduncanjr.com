@@ -5,6 +5,8 @@
 extend-ignore-re = ['name="google-site-verification" content="[^"]*"']
 
 [default.extend-words]
+# The GitHub Actions linter, which typos would change to "arbiter".
+arbitre = "arbitre"
 # Rouge's CSS class for decorator names.
 nd = "nd"
 # The open(2) flag, as in File::WRONLY.

@@ -60,17 +60,13 @@ local linters = new Mapping<String, Step> {
   ["shfmt"] = Builtins.shfmt
 
   // GitHub Actions
-  ["jactionlint"] = Builtins.jactionlint
+  ["arbitre"] = Builtins.arbitre
 
   // Tool config
   ["mise"] = Builtins.mise
-  // Plain pkl can't resolve the hk: URIs above, so hand them to `hk read`.
-  ["pkl"] = (Builtins.pkl) {
-    check {
-      command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null"
-    }
-  }
+  ["pkl"] = Builtins.pkl
   ["pkl_format"] = Builtins.pkl_format
+  ["hk_validate"] = Builtins.hk_validate
 }
 
 steps = linters
@@ -85,6 +81,9 @@ hooks {
   }
   ["pre-push"] {
     steps {
+      // Secrets in any pushed commit, including one a later commit removes. hk
+      // fails a push of several refs at once: push one at a time.
+      ["gitleaks"] = (Builtins.gitleaks) { scan = "commits" }
       // The full production build plus URL-compatibility checks.
       // The glob matches every file, so it is skipped when no files are pushed (remote branch deletion).
       ["check_site"] = new Step {
