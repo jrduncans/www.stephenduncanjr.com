@@ -18,6 +18,8 @@
 	// stephenduncanjr.com here and holds the zone's other records.
 	"routes": [{ "pattern": "www.stephenduncanjr.com", "custom_domain": true }],
 	"workers_dev": false,
-	// Each pull request gets its own copy of the site.
-	"preview_urls": true
+	// Each pull request gets its own copy of the site. `wrangler preview` refuses
+	// to run without a previews block, even an empty one.
+	"preview_urls": true,
+	"previews": {}
 }
