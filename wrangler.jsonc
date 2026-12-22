@@ -13,8 +13,11 @@
 		"not_found_handling": "404-page"
 	},
 
-	// The workers.dev address is for checking the site before the domain moves.
-	"workers_dev": true,
+	// Deploying creates the domain's DNS record and certificate, replacing any
+	// record already there. cloudflare-infrastructure redirects
+	// stephenduncanjr.com here and holds the zone's other records.
+	"routes": [{ "pattern": "www.stephenduncanjr.com", "custom_domain": true }],
+	"workers_dev": false,
 	// Each pull request gets its own copy of the site.
 	"preview_urls": true
 }

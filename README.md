@@ -70,7 +70,10 @@ is stored in GitHub. Its settings are in the Cloudflare dashboard:
 
 The build command installs the Hugo release in `mise.lock`, builds the site and
 runs the site checks, so a failed check stops the deploy.
-[wrangler.jsonc](wrangler.jsonc) configures the Worker.
+[wrangler.jsonc](wrangler.jsonc) configures the Worker and its domain,
+`www.stephenduncanjr.com`. The redirect from `stephenduncanjr.com` and the
+domain's other DNS records are in
+[cloudflare-infrastructure](https://github.com/jrduncans/cloudflare-infrastructure).
 
 ## Authoring a post
 
