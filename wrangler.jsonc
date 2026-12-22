@@ -13,8 +13,8 @@
 		"not_found_handling": "404-page"
 	},
 
-	// Deploying creates the domain's DNS record and certificate, replacing any
-	// record already there. cloudflare-infrastructure redirects
+	// Deploying creates the domain's DNS record and certificate, and fails if
+	// another record already uses the name. cloudflare-infrastructure redirects
 	// stephenduncanjr.com here and holds the zone's other records.
 	"routes": [{ "pattern": "www.stephenduncanjr.com", "custom_domain": true }],
 	"workers_dev": false,
