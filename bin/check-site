@@ -71,7 +71,7 @@ assert_not_contains() {
 }
 
 noindex='<meta name="robots" content="noindex,follow">'
-for page in 2002/03/testing about archive 2005/04 tag/programming feeds/posts/default; do
+for page in 2002/03/testing about archive 2005/04 tag/programming; do
   assert_contains "$page/index.html" "$noindex"
 done
 assert_contains 404.html "$noindex"

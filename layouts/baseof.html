@@ -1,6 +1,6 @@
 {{- $title := partial "title.html" . -}}
 {{- $description := partial "meta-description.html" . -}}
-{{- $canonical := .Params.canonical | default .RelPermalink | absURL -}}
+{{- $canonical := .Permalink -}}
 {{- /* Only the home page and current posts are for search engines. */ -}}
 {{- $indexed := or .IsHome (eq .Section "posts") -}}
 {{- $isPost := and .IsPage (in (slice "posts" "archive") .Type) -}}
@@ -13,7 +13,6 @@
     <meta name="author" content="Stephen Duncan Jr.">
     <meta name="description" content="{{ $description }}">
     {{ if not $indexed }}<meta name="robots" content="noindex,follow">{{ end }}
-    {{ with .Params.redirect_to }}<meta http-equiv="refresh" content="0; url={{ . }}">{{ end }}
     <link rel="canonical" href="{{ $canonical }}">
     <meta property="og:type" content="{{ cond $isPost "article" "website" }}">
     <meta property="og:site_name" content="{{ site.Title }}">

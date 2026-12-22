@@ -1,6 +1,11 @@
 [tools]
 # Builds the site.
 hugo = "0.172.4"
+# Runs Wrangler, Cloudflare's deploy tool. Workers Builds uses its own Node.js.
+node = "26.15.1"
+# Keep it the same as packageManager in package.json; Renovate bumps both, and
+# Workers Builds runs the packageManager version.
+pnpm = "12.30.1"
 # hk and the linters its steps run.
 hk = "2.18.0"
 pkl = "0.33.2"
@@ -21,8 +26,8 @@ lockfile_platforms = ["linux-x64", "macos-arm64"]
 # after `--` go on to the underlying command: `mise run serve -- --port 4001`.
 
 [tasks.setup]
-description = "Install tools and git hooks (run once after cloning)"
-run = ["mise install", "hk install"]
+description = "Install tools, Wrangler and git hooks (run once after cloning)"
+run = ["mise install", "pnpm install", "hk install"]
 
 [tasks.serve]
 description = "Preview the site with drafts and live reload"
@@ -31,6 +36,10 @@ run = "hugo server --buildDrafts"
 [tasks.build]
 description = "Build the production site into public"
 run = "hugo --cleanDestinationDir --printPathWarnings --panicOnWarning"
+
+[tasks.serve-cloudflare]
+description = "Build, then serve with Cloudflare's headers and redirects"
+run = ["mise run build", "pnpm exec wrangler dev"]
 
 [tasks.check-site]
 description = "Production build plus address, link and content checks"

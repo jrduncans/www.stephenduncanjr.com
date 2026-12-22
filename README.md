@@ -5,7 +5,8 @@ published by committing and pushing to `main`.
 
 ## Toolchain
 
-[mise](https://mise.jdx.dev) pins Hugo and the lint tools in `mise.toml`, the
+[mise](https://mise.jdx.dev) pins Hugo, Node.js (for Cloudflare's deploy tool,
+Wrangler) and the lint tools in `mise.toml`, the
 single version source for local work and CI. Install them and the git hooks
 with:
 
@@ -26,8 +27,9 @@ them. Arguments after `--` go on to the underlying command, for example
 
 | Task | What it does |
 | --- | --- |
-| `mise run setup` | Install tools and git hooks (once after cloning) |
+| `mise run setup` | Install tools, Wrangler and git hooks (once after cloning) |
 | `mise run serve` | Preview the site with drafts and live reload |
+| `mise run serve-cloudflare` | Build, then serve with Cloudflare's headers and redirects |
 | `mise run build` | Build the production site into `public` |
 | `mise run check-site` | Production build plus address, link and content checks |
 | `mise run check` | Everything CI verifies: lock check, hk validate and check, and `check-site` |
@@ -49,6 +51,26 @@ them. Arguments after `--` go on to the underlying command, for example
 The home page and feed show only `content/posts/`. Everything else is marked
 `noindex` for search engines. The previous site's `.html` addresses became
 directories: `/2002/03/testing.html` is now `/2002/03/testing/`.
+
+`static/_headers` and `static/_redirects` set the response headers and
+redirects Cloudflare applies. `hugo server` ignores them; `mise run
+serve-cloudflare` applies them.
+
+## Deploy
+
+Pushing to `main` deploys through Workers Builds (Cloudflare's GitHub
+integration), and pull requests get a preview address. No Cloudflare API token
+is stored in GitHub. Its settings are in the Cloudflare dashboard:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `bin/cloudflare-build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` |
+
+The build command installs the Hugo release in `mise.lock`, builds the site and
+runs the site checks, so a failed check stops the deploy.
+[wrangler.jsonc](wrangler.jsonc) configures the Worker.
 
 ## Authoring a post
 
