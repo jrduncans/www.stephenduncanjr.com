@@ -1,0 +1,12 @@
+{{- $words := split (partial "plain-text.html" .) " " -}}
+<article class="post-card">
+  <header class="post-card__header">
+    <h2><a href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a></h2>
+    <p class="post-meta">
+      <time datetime="{{ partial "date.html" (dict "page" . "format" "2006-01-02T15:04:05-07:00") }}">{{ partial "date.html" (dict "page" . "format" "January 2, 2006") }}</time>
+    </p>
+  </header>
+  <div class="post-card__summary">
+    <p>{{ delimit (first 55 $words) " " }}{{ if gt (len $words) 55 }}...{{ end }}</p>
+  </div>
+</article>

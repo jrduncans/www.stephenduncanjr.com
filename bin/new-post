@@ -1,58 +1,40 @@
-#!/usr/bin/env ruby
+#!/usr/bin/env bash
 
-# Read text as UTF-8 even without a UTF-8 locale (e.g. git hooks run by GUI clients).
-Encoding.default_external = Encoding::UTF_8
+set -euo pipefail
 
-require "fileutils"
-require "json"
-
-def abort_with(message)
-  warn message
+if (($# != 1)); then
+  printf 'Usage: bin/new-post "Post title"\n' >&2
   exit 1
-end
+fi
 
-abort_with("Usage: bin/new-post \"Post title\"") unless ARGV.length == 1
+root_dir="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+title="$1"
+slug="$(printf '%s' "$title" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr -cs 'a-z0-9' '-')"
+slug="${slug#-}"
+slug="${slug%-}"
 
-title = ARGV.fetch(0).strip
-abort_with("Post title cannot be empty.") if title.empty?
+if [[ -z "$slug" ]]; then
+  printf 'The title needs letters or numbers to make an address from.\n' >&2
+  exit 1
+fi
 
-slug = title.downcase
-  .encode("ASCII", invalid: :replace, undef: :replace, replace: "")
-  .gsub(/[^a-z0-9]+/, "-")
-  .gsub(/\A-+|-+\z/, "")
-abort_with("Post title does not contain letters or numbers that can make a safe slug.") if slug.empty?
+post="content/posts/$slug.md"
+if [[ -e "$root_dir/$post" ]]; then
+  printf 'A post already uses this address: %s\n' "$post" >&2
+  exit 1
+fi
 
-root = File.expand_path("..", __dir__)
-drafts_dir = File.join(root, "_drafts")
-draft_path = File.join(drafts_dir, "#{slug}.md")
-published_path = Dir.glob(File.join(root, "_posts", "*-#{slug}.{md,markdown,html}"))
+# In a single-quoted YAML string, a quote is written twice.
+quote="'"
+cat >"$root_dir/$post" <<EOF
+---
+title: '${title//$quote/$quote$quote}'
+description: ''
+draft: true
+---
 
-abort_with("Draft already exists: _drafts/#{slug}.md") if File.exist?(draft_path)
-abort_with("A published post already uses this slug: #{File.basename(published_path.first)}") unless published_path.empty?
+Write a short description in the front matter before publishing.
+EOF
 
-FileUtils.mkdir_p(drafts_dir)
-content = <<~MARKDOWN
-  ---
-  layout: post
-  title: #{title.to_json}
-  description: ""
-  era: current
-  permalink: /posts/#{slug}/
-  ---
-
-  Write a short description in the front matter before publishing.
-
-  ```ruby
-  # Fenced code blocks receive Rouge highlighting in the local preview.
-  puts "Hello, world!"
-  ```
-MARKDOWN
-
-begin
-  File.open(draft_path, File::WRONLY | File::CREAT | File::EXCL, 0o644) { |file| file.write(content) }
-rescue Errno::EEXIST
-  abort_with("Draft already exists: _drafts/#{slug}.md")
-end
-
-puts "Created _drafts/#{slug}.md"
-puts "Add a description, preview with drafts, then run: bin/publish-post #{slug}"
+printf 'Created %s\n' "$post"
+printf 'Add a description, preview with mise run serve, then run: mise run publish-post %s\n' "$slug"

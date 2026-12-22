@@ -1,0 +1,25 @@
+---
+title: Seeing rel="nofollow"
+date: '2005-01-19T10:40:00.000-05:00'
+tags:
+- web
+lastmod: '2005-01-19T11:04:47.540-05:00'
+---
+
+<p>
+If you use Firefox and want to see if this new tag is getting used, add something like this to your <a href="http://www.mozilla.org/support/firefox/edit#content">userContent.css</a> file:
+</p>
+<blockquote>
+<pre>
+a[rel="nofollow"] 
+{
+     text-decoration: line-through ! important;
+     border: dotted thin gray ! important;
+     color: gray ! important;
+     background-color: white;
+}
+</pre>
+</blockquote>
+<p>
+This will put a strike-through and a dotted border around the link text, and make the text gray with a white background.
+</p>

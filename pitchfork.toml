@@ -1,2 +1,2 @@
 [daemons.draft]
-run = "bundle exec jekyll serve --drafts --livereload"
+run = "hugo server --buildDrafts"

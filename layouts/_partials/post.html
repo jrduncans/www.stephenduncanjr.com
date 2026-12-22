@@ -1,0 +1,27 @@
+{{- /* A full post. Archived posts also get a label, byline and tags. */ -}}
+{{- $archived := eq .Section "archive" -}}
+<article class="post post--full">
+  <header class="post-header">
+    {{ if $archived }}<p class="eyebrow">From the archive</p>{{ end }}
+    <h1>{{ partial "title.html" . }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ partial "date.html" (dict "page" . "format" "2006-01-02T15:04:05-07:00") }}">{{ partial "date.html" (dict "page" . "format" "January 2, 2006") }}</time>
+      {{ if $archived }}<span aria-hidden="true">·</span> <span>by Stephen</span>{{ end }}
+    </p>
+  </header>
+
+  <div class="post-content prose">
+    {{ .Content }}
+  </div>
+
+  {{- with .GetTerms "tags" }}
+  <footer class="post-footer">
+    <span class="post-footer__label">Tags</span>
+    <ul class="tag-list" aria-label="Tags">
+      {{- range . }}
+      <li><a rel="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  </footer>
+  {{- end }}
+</article>

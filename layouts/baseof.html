@@ -1,0 +1,62 @@
+{{- $title := partial "title.html" . -}}
+{{- $description := partial "meta-description.html" . -}}
+{{- $canonical := .Params.canonical | default .RelPermalink | absURL -}}
+{{- /* Only the home page and current posts are for search engines. */ -}}
+{{- $indexed := or .IsHome (eq .Section "posts") -}}
+{{- $isPost := and .IsPage (in (slice "posts" "archive") .Type) -}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ with $title }}{{ . }} · {{ end }}{{ site.Title }}</title>
+    <meta name="author" content="Stephen Duncan Jr.">
+    <meta name="description" content="{{ $description }}">
+    {{ if not $indexed }}<meta name="robots" content="noindex,follow">{{ end }}
+    {{ with .Params.redirect_to }}<meta http-equiv="refresh" content="0; url={{ . }}">{{ end }}
+    <link rel="canonical" href="{{ $canonical }}">
+    <meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:title" content="{{ $title | default site.Title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    {{ if $isPost }}<meta property="article:published_time" content="{{ partial "date.html" (dict "page" . "format" "2006-01-02T15:04:05-07:00") }}">{{ end }}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $title | default site.Title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    <meta name="google-site-verification" content="azz-gr6wqTzFwH604lYSEIaCoBhzniepgoYUe42Ix5M">
+    <link rel="me" href="https://hachyderm.io/@jrduncans">
+    <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+    {{- $css := slice (resources.Get "css/main.css") (resources.Get "css/highlight.css") | resources.Concat "css/default.css" }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.Title }} RSS feed" href="{{ "feed.xml" | absURL }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <div class="site-brand">
+            <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="site-main">
+        {{ block "main" . }}{{ end }}
+      </main>
+
+      <footer class="site-footer">
+        <nav class="site-footer__inner" aria-label="Footer">
+          <div class="site-footer__site">
+            <a class="site-footer__primary" href="{{ "posts/" | relURL }}">All posts</a>
+            <span aria-hidden="true">·</span>
+            <a href="{{ "feed.xml" | relURL }}">RSS</a>
+          </div>
+          {{ partial "social-links.html" . }}
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

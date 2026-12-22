@@ -1,7 +1,6 @@
-# The single Ruby pin for local work and CI. The Gemfile reads this `ruby` line
-# with `ruby file: "mise.toml"`, so keep it first among lines starting "ruby".
 [tools]
-ruby = "4.0.10"
+# Builds the site.
+hugo = "0.172.4"
 # hk and the linters its steps run.
 hk = "2.18.0"
 pkl = "0.33.2"
@@ -17,28 +16,25 @@ lockfile = true
 # Lock only where tools are installed: CI (linux-x64) and local development
 # (macos-arm64).
 lockfile_platforms = ["linux-x64", "macos-arm64"]
-# Use prebuilt Ruby binaries instead of compiling, locally and in CI.
-ruby.compile = false
 
 # Run `mise tasks` to list these, and `mise run <task>` to run one. Arguments
 # after `--` go on to the underlying command: `mise run serve -- --port 4001`.
 
 [tasks.setup]
-description = "Install tools, gems and git hooks (run once after cloning)"
-run = ["mise install", "bundle install", "hk install"]
+description = "Install tools and git hooks (run once after cloning)"
+run = ["mise install", "hk install"]
 
 [tasks.serve]
 description = "Preview the site with drafts and live reload"
-run = "bundle exec jekyll serve --drafts --livereload"
+run = "hugo server --buildDrafts"
 
 [tasks.build]
-description = "Build the production site into _site"
-env = { JEKYLL_ENV = "production" }
-run = "bundle exec jekyll build --destination ./_site"
+description = "Build the production site into public"
+run = "hugo --cleanDestinationDir --printPathWarnings --panicOnWarning"
 
 [tasks.check-site]
-description = "Production build plus URL-compatibility checks"
-run = "bundle exec bin/check-site"
+description = "Production build plus address, link and content checks"
+run = "bin/check-site"
 
 [tasks.check]
 description = "Everything CI verifies: lock, lint and site checks"
@@ -46,7 +42,7 @@ run = [
   "mise lock --check",
   "hk validate",
   "hk check --all --no-fail-fast",
-  "bundle exec bin/check-site",
+  "bin/check-site",
 ]
 
 [tasks.new-post]
@@ -55,6 +51,6 @@ usage = 'arg "<title>" help="Post title, e.g. A durable title"'
 run = 'bin/new-post "$usage_title"'
 
 [tasks.publish-post]
-description = "Move a draft into _posts with a publication date"
+description = "Give a draft its publication date and stop it being a draft"
 usage = 'arg "<slug>" help="Draft slug, e.g. a-durable-title"'
 run = 'bin/publish-post "$usage_slug"'

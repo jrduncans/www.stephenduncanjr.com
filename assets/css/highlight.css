@@ -1,0 +1,137 @@
+.highlight {
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+}
+
+.highlight .c,
+.highlight .cm,
+.highlight .c1,
+.highlight .cs {
+  color: var(--color-code-comment);
+}
+
+.highlight .err,
+.highlight .gr,
+.highlight .gt {
+  color: #b42318;
+}
+
+.highlight .g,
+.highlight .l,
+.highlight .n,
+.highlight .p,
+.highlight .w,
+.highlight .go,
+.highlight .gp,
+.highlight .na,
+.highlight .nl,
+.highlight .nn,
+.highlight .nx,
+.highlight .py {
+  color: var(--color-code-text);
+}
+
+.highlight .k,
+.highlight .o,
+.highlight .cp,
+.highlight .kn,
+.highlight .kp,
+.highlight .ow,
+.highlight .cs {
+  color: var(--color-code-keyword);
+}
+
+.highlight .x,
+.highlight .gh,
+.highlight .gu,
+.highlight .kc,
+.highlight .no,
+.highlight .ni,
+.highlight .ne,
+.highlight .se {
+  color: var(--color-code-keyword);
+}
+
+.highlight .s,
+.highlight .sb,
+.highlight .sc,
+.highlight .sd,
+.highlight .s2,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .s1,
+.highlight .ss,
+.highlight .ld {
+  color: var(--color-code-string);
+}
+
+.highlight .kd,
+.highlight .kr,
+.highlight .kt,
+.highlight .nc,
+.highlight .nd,
+.highlight .nf,
+.highlight .nt,
+.highlight .bp,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi {
+  color: var(--color-code-function);
+}
+
+.highlight .m,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .il {
+  color: var(--color-code-string);
+}
+
+.highlight .gd {
+  color: #b42318;
+}
+
+.highlight .gi {
+  color: #087f5b;
+}
+
+.highlight .ge {
+  color: var(--color-code-text);
+  font-style: italic;
+}
+
+.highlight .gs {
+  color: var(--color-code-text);
+  font-weight: 700;
+}
+
+.highlight .ln {
+  display: inline-block;
+  margin-right: 0.6rem;
+  padding: 0 0.6rem 0 0;
+  border-right: 1px solid var(--color-border-strong);
+  color: var(--color-muted);
+  user-select: none;
+}
+
+.highlight pre code {
+  display: block;
+  overflow-x: auto;
+  white-space: pre;
+  word-wrap: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+  .highlight .err,
+  .highlight .gr,
+  .highlight .gt,
+  .highlight .gd {
+    color: #ff9b8f;
+  }
+
+  .highlight .gi {
+    color: #91e4c4;
+  }
+}

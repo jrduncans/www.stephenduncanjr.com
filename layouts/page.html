@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="page-content">
+  {{- with .Params.heading | default (partial "title.html" .) }}
+  <header class="page-header">
+    <p class="eyebrow">Previous site</p>
+    <h1>{{ . }}</h1>
+  </header>
+  {{- end }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}
