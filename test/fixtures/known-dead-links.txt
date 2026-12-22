@@ -1,0 +1,6 @@
+/blogroll.asp
+/files/abdera-maven2-patch.txt
+/files/abdera-maven2.tar.gz
+/politics
+/projects/easymock-propertyutils/
+/projects/xpathreplacement-maven-plugin/

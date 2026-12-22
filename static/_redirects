@@ -1,0 +1,3 @@
+# The feed address from when the blog was on Blogger.
+/feeds/posts/default /feed.xml 301
+/feeds/posts/default/ /feed.xml 301

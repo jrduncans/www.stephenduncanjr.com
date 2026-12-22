@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{- if not (strings.TrimSpace .Title) }}{{ errorf "%s: a post needs a title" .File.Path }}{{ end -}}
+{{- if not (or .Draft (strings.TrimSpace .Description)) }}{{ errorf "%s: a post needs a short description" .File.Path }}{{ end -}}
+{{- if and .Date.IsZero (not .Draft) }}{{ errorf "%s: a post needs a date" .File.Path }}{{ end -}}
+{{- if not (findRE `^[a-z0-9]+(-[a-z0-9]+)*$` .File.ContentBaseName) }}{{ errorf "%s: name the file with lowercase letters, numbers and single hyphens, because it becomes the address" .File.Path }}{{ end -}}
+{{ partial "post.html" . }}
+{{ end }}

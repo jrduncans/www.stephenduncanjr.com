@@ -1,0 +1,24 @@
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $rfc3339 := "2006-01-02T15:04:05-07:00" -}}
+{{- `<?xml version="1.0" encoding="utf-8"?>` | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.Title }}</title>
+  <subtitle>{{ site.Params.description }}</subtitle>
+  <link href="{{ "feed.xml" | absURL }}" rel="self" type="application/atom+xml" />
+  <link href="{{ "/" | absURL }}" rel="alternate" type="text/html" />
+  <id>{{ "/" | absURL }}</id>
+  {{- with index $posts 0 }}
+  <updated>{{ partial "date.html" (dict "page" . "format" $rfc3339) }}</updated>
+  {{- end }}
+  {{- range first 15 $posts }}
+  <entry>
+    <title>{{ partial "title.html" . }}</title>
+    <link href="{{ .Permalink }}" rel="alternate" type="text/html" />
+    <id>{{ .Permalink }}</id>
+    <published>{{ partial "date.html" (dict "page" . "format" $rfc3339) }}</published>
+    <updated>{{ partial "date.html" (dict "page" . "format" $rfc3339) }}</updated>
+    <author><name>Stephen</name></author>
+    <content type="html">{{ .Content | html }}</content>
+  </entry>
+  {{- end }}
+</feed>

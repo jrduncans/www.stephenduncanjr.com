@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+<article class="home-page">
+  <h1 class="visually-hidden">Recent posts</h1>
+  <div class="post-list">
+    {{- range first 10 $posts }}
+    {{ partial "post-card.html" . }}
+    {{- else }}
+    <div class="empty-state">
+      <p>No posts yet.</p>
+    </div>
+    {{- end }}
+    {{- if gt (len $posts) 10 }}
+    <p class="all-posts-link"><a href="{{ "posts/" | relURL }}">All posts <span aria-hidden="true">→</span></a></p>
+    {{- end }}
+  </div>
+</article>
+{{ end }}

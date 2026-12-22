@@ -1,0 +1,18 @@
+{{- /* The given .posts under the heading .title, newest first, under a heading for each day. */ -}}
+<article class="archive-page">
+  <header class="page-header">
+    <p class="eyebrow">Archive</p>
+    <h1>{{ .title }}</h1>
+  </header>
+  <div class="post-list">
+    {{- $day := "" -}}
+    {{- range .posts.ByDate.Reverse -}}
+      {{- $postDay := partial "date.html" (dict "page" . "format" "Monday, January 2, 2006") -}}
+      {{- if ne $postDay $day }}
+    <h2 class="date-heading">{{ $postDay }}</h2>
+        {{- $day = $postDay -}}
+      {{- end }}
+    {{ partial "post-card.html" . }}
+    {{- end }}
+  </div>
+</article>

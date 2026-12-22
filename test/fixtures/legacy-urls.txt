@@ -334,7 +334,6 @@
 /2018/06/really-overdue.html
 /about.html
 /css/default.css
-/css/default.css.map
 /error.html
 /feed.xml
 /files/CooperDuncanGregg4.pdf

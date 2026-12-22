@@ -1,0 +1,2 @@
+{{- /* The page body as one line of plain text. */ -}}
+{{- return (.Content | replaceRE `<br\s*/?>|</(?:p|li|h[1-6]|blockquote|div)>` "$0 " | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace) -}}

@@ -1,0 +1,46 @@
+baseURL = "https://www.stephenduncanjr.com/"
+title = "Stephen Duncan Jr."
+locale = "en"
+timeZone = "America/Los_Angeles"
+capitalizeListTitles = false
+disableHugoGeneratorInject = true
+disableKinds = ["rss", "sitemap", "taxonomy"]
+
+[params]
+# Dates are shown in this zone.
+timeZone = "America/Los_Angeles"
+description = "Writing by Stephen Duncan Jr."
+
+[taxonomies]
+tag = "tags"
+
+[permalinks.page]
+posts = "/posts/:contentbasename/"
+archive = "/:year/:month/:contentbasename/"
+
+[permalinks.term]
+tags = "/tag/:slug/"
+
+# The home page also produces the site's only feed, /feed.xml.
+[mediaTypes."application/atom+xml"]
+suffixes = ["xml"]
+
+[outputFormats.feed]
+mediaType = "application/atom+xml"
+baseName = "feed"
+rel = "alternate"
+
+[outputs]
+home = ["html", "feed"]
+
+[markup.goldmark.renderer]
+# Posts contain hand-written HTML.
+unsafe = true
+
+[markup.highlight]
+# Colors come from assets/css/highlight.css.
+noClasses = false
+
+[security]
+# Hugo refuses HTML content by default. Most archived posts are HTML.
+allowContent = ["! ^text/org$"]

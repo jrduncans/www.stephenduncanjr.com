@@ -1,0 +1,15 @@
+{{- /* Add a page such as /2005/04/ for each year and month directory here. */ -}}
+{{- range $year := os.ReadDir "content/archive" -}}
+  {{- if $year.IsDir -}}
+    {{- range $month := os.ReadDir (printf "content/archive/%s" $year.Name) -}}
+      {{- $id := printf "%s/%s" $year.Name $month.Name -}}
+      {{- $.AddPage (dict
+        "path" (printf "months/%s-%s" $year.Name $month.Name)
+        "title" $id
+        "type" "month"
+        "url" (printf "/%s/" $id)
+        "params" (dict "month" $id)
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

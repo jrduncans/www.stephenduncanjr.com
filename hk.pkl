@@ -4,26 +4,16 @@ import "hk:/Builtins.pkl"
 // Using a coding agent? See https://hk.jdx.dev/agents
 
 // Top-level steps also form the check, fix and pre-commit hooks.
-// Scope: the programmatic parts of the site (scripts, plugins, templates,
+// Scope: the programmatic parts of the site (scripts, templates,
 // styles, CI and tool config). Posts, pages and other content are not linted yet.
 
-// Ruby scripts in bin/ have no extension, so name them alongside the .rb files.
-local rubyFiles =
-  List("**/*.rb", "Gemfile", "bin/check-current-posts", "bin/new-post", "bin/publish-post")
-
-// Files where whitespace hygiene applies. Vendored legacy JS in scripts/ is left alone.
+// Files where whitespace hygiene applies.
 local codeFiles =
   List(
     "bin/**",
-    "_plugins/**",
-    "_layouts/**",
-    "_includes/**",
-    "_sass/**",
-    "css/**",
-    "js/**",
+    "layouts/**",
+    "assets/**",
     ".github/**",
-    "Gemfile",
-    "_config.yml",
     "*.toml",
     "*.pkl",
   )
@@ -47,13 +37,6 @@ local linters = new Mapping<String, Step> {
   // Secrets and spelling (spelling limited to code, like the hygiene steps)
   ["gitleaks"] = (Builtins.gitleaks) { scan = "staged" }
   ["typos"] = (Builtins.typos) { glob = codeFiles }
-
-  // Ruby: Standard (RuboCop with a fixed style), run through the bundle.
-  ["standard_rb"] = (Builtins.standard_rb) {
-    glob = rubyFiles
-    check = new CommandSpec { command = "bundle exec standardrb {{files}}"; effect = "read" }
-    fix = new CommandSpec { command = "bundle exec standardrb --fix {{files}}"; effect = "write" }
-  }
 
   // Shell
   ["shellcheck"] = Builtins.shellcheck
@@ -84,11 +67,11 @@ hooks {
       // Secrets in any pushed commit, including one a later commit removes. hk
       // fails a push of several refs at once: push one at a time.
       ["gitleaks"] = (Builtins.gitleaks) { scan = "commits" }
-      // The full production build plus URL-compatibility checks.
+      // The full production build plus address, link and content checks.
       // The glob matches every file, so it is skipped when no files are pushed (remote branch deletion).
       ["check_site"] = new Step {
         glob = "**/*"
-        check = new CommandSpec { command = "bundle exec bin/check-site"; effect = "read" }
+        check = new CommandSpec { command = "bin/check-site"; effect = "read" }
       }
     }
   }

@@ -1,0 +1,7 @@
+{{- /* The page title as plain text, with typographic quotes and dashes. */ -}}
+{{- $title := "" -}}
+{{- if not (or .IsHome (eq .Type "month")) -}}
+  {{- $title = .Title | markdownify | plainify | htmlUnescape -}}
+{{- end -}}
+{{- if eq .Kind "404" }}{{ $title = "Page Not Found" }}{{ end -}}
+{{- return $title -}}

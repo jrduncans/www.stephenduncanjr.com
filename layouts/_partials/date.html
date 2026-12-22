@@ -1,0 +1,2 @@
+{{- /* Show every date in the site's time zone, whatever offset the post recorded. */ -}}
+{{- return (time.In site.Params.timeZone .page.Date | time.Format .format) -}}

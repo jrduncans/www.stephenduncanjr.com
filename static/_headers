@@ -1,0 +1,11 @@
+/*
+  Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+# Keep the workers.dev copies out of search results.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

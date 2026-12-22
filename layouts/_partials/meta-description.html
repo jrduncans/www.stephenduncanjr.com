@@ -1,0 +1,5 @@
+{{- $text := .Description | default site.Params.description -}}
+{{- if gt (strings.RuneCount $text) 160 -}}
+  {{- $text = printf "%s..." (substr $text 0 157) -}}
+{{- end -}}
+{{- return $text -}}

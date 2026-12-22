@@ -1,0 +1,60 @@
+# Deploys happen in Workers Builds, not here; this only checks.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+# A newer pull request push cancels the older run; pushes to main each get their
+# own group and never cancel.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up tools with mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.12
+
+      - name: Verify mise.lock covers every tool and platform
+        run: mise lock --check
+
+      - name: Install Wrangler
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate hk configuration
+        run: hk validate
+
+      - name: Run hk checks
+        run: hk check --all --no-fail-fast --github-annotations
+        env:
+          # Turns on arbitre's online checks (version comments that don't match
+          # their commit, impostor commits, actions with known vulnerabilities),
+          # which query the GitHub API with this token.
+          ARBITRE_ONLINE: "1"
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # The same command Workers Builds runs before it deploys.
+      - name: Build and check site
+        run: bin/cloudflare-build
+
+      # Reads wrangler.jsonc and the built files the way a deploy would, without
+      # credentials or uploading anything.
+      - name: Check Cloudflare configuration
+        run: pnpm exec wrangler deploy --dry-run

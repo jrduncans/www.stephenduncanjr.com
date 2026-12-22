@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{- $dir := printf "/archive/%s/" .Params.month -}}
+{{- $posts := where site.RegularPages "Type" "archive" -}}
+{{- $posts = where $posts "Path" "like" (printf "^%s" $dir) -}}
+{{ partial "archive-list.html" (dict "title" "Posts" "posts" $posts) }}
+{{ end }}

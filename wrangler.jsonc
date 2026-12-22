@@ -1,0 +1,20 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "www-stephenduncanjr-com",
+	"compatibility_date": "2026-12-16",
+
+	// Static files only: no Worker script runs, so requests are free and
+	// unmetered. Headers and redirects are in static/_headers and
+	// static/_redirects.
+	"assets": {
+		"directory": "./public",
+		// Also redirects the previous site's /a/page.html addresses to /a/page/.
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	},
+
+	// The workers.dev address is for checking the site before the domain moves.
+	"workers_dev": true,
+	// Each pull request gets its own copy of the site.
+	"preview_urls": true
+}

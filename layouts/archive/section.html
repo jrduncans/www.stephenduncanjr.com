@@ -1,0 +1,55 @@
+{{ define "main" }}
+<article class="page-content">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="prose">
+<p>Posts and other material from the previous version of this site.</p>
+
+<h2>Posts by year</h2>
+{{- range (where site.RegularPages "Type" "archive").GroupByDate "2006" }}
+<h3>{{ .Key }}</h3>
+<ul class="link_list">
+  {{- range sort .Pages "Title" }}
+  <li><a class="internal" href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}
+
+<h2>Writing</h2>
+<ul class="link_list">
+  <li><a class="internal" href="/writing/writing/">Writing index</a></li>
+  <li><a class="internal" href="/writing/poetry/">Poetry</a></li>
+  <li><a class="internal" href="/writing/prose/">Prose</a></li>
+  <li><a class="internal" href="/writing/other/">Other writing</a></li>
+  <li><a class="internal" href="/writing/allwriting/">All writing</a></li>
+</ul>
+
+<h2>Pictures</h2>
+<ul class="link_list">
+  <li><a class="internal" href="/pictures/">Pictures</a></li>
+  <li><a class="internal" href="/thumbnailgallery/">Thumbnail gallery</a></li>
+</ul>
+
+<h2>Projects</h2>
+<ul class="link_list">
+  <li><a class="internal" href="/projects/">Projects</a></li>
+</ul>
+
+<h2>Firefox</h2>
+<ul class="link_list">
+  <li><a class="internal" href="/firefoxthemes/">Firefox Themes</a></li>
+</ul>
+
+<h2>Research</h2>
+<ul class="link_list">
+  <li><a class="internal" href="/files/CooperDuncanGregg4.pdf">Cooper, Duncan, and Gregg research paper</a></li>
+</ul>
+
+<h2>Other preserved pages</h2>
+<ul class="link_list">
+  <li><a class="internal" href="/about/">About Me</a></li>
+</ul>
+  </div>
+</article>
+{{ end }}
