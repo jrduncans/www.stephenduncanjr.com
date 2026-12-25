@@ -1,0 +1,5 @@
+{{- /* Cloudflare adds its AI crawler rules above this text; they are managed in cloudflare-infrastructure. */ -}}
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}

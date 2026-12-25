@@ -1,0 +1,13 @@
+{{- `<?xml version="1.0" encoding="utf-8"?>` | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range site.Pages }}
+  {{- if partial "indexed.html" . }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if .IsPage }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- end }}
+  </url>
+  {{- end }}
+  {{- end }}
+</urlset>

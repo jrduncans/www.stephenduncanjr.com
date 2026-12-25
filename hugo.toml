@@ -4,7 +4,8 @@ locale = "en"
 timeZone = "America/Los_Angeles"
 capitalizeListTitles = false
 disableHugoGeneratorInject = true
-disableKinds = ["rss", "sitemap", "taxonomy"]
+disableKinds = ["rss", "taxonomy"]
+enableRobotsTXT = true
 
 [params]
 # Dates are shown in this zone.
