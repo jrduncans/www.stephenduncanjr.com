@@ -49,8 +49,9 @@ them. Arguments after `--` go on to the underlying command, for example
 | `test/fixtures/` | Addresses that must keep a page, and links already dead before the checks existed |
 
 The home page and feed show only `content/posts/`. Everything else is marked
-`noindex` for search engines. The previous site's `.html` addresses became
-directories: `/2002/03/testing.html` is now `/2002/03/testing/`.
+`noindex` for search engines and left out of `/sitemap.xml`. The previous
+site's `.html` addresses became directories: `/2002/03/testing.html` is now
+`/2002/03/testing/`.
 
 `static/_headers` and `static/_redirects` set the response headers and
 redirects Cloudflare applies. `hugo server` ignores them; `mise run

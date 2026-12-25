@@ -79,6 +79,13 @@ for page in index.html posts/index.html posts/self-hosting-journey/index.html; d
   assert_not_contains "$page" "$noindex"
 done
 
+# The sitemap lists exactly the pages open to search engines.
+diff \
+  <(grep -rL --include='*.html' -F -- "$noindex" "$site" | xargs sed -nE 's|.*<link rel="canonical" href="([^"]*)">.*|\1|p' | sort) \
+  <(sed -nE 's|.*<loc>(.*)</loc>.*|\1|p' "$site/sitemap.xml" | sort) >&2 ||
+  fail 'Expected sitemap.xml to list every page without noindex, and no others (< page, > sitemap).'
+assert_contains robots.txt 'Sitemap: https://www.stephenduncanjr.com/sitemap.xml'
+
 assert_contains index.html '<a class="skip-link" href="#main-content">Skip to content</a>'
 assert_contains index.html '<link rel="canonical" href="https://www.stephenduncanjr.com/">'
 assert_not_contains index.html '<script'

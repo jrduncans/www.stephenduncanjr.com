@@ -1,8 +1,7 @@
 {{- $title := partial "title.html" . -}}
 {{- $description := partial "meta-description.html" . -}}
 {{- $canonical := .Permalink -}}
-{{- /* Only the home page and current posts are for search engines. */ -}}
-{{- $indexed := or .IsHome (eq .Section "posts") -}}
+{{- $indexed := partial "indexed.html" . -}}
 {{- $isPost := and .IsPage (in (slice "posts" "archive") .Type) -}}
 <!doctype html>
 <html lang="en">

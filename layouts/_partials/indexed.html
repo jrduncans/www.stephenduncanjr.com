@@ -1,0 +1,2 @@
+{{- /* Only the home page and current posts are for search engines. */ -}}
+{{- return (or .IsHome (eq .Section "posts")) -}}
