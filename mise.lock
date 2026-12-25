@@ -52,20 +52,21 @@ signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [[tools.hugo]]
-version = "0.172.4"
+version = "0.173.0"
 backend = "aqua:gohugoio/hugo"
-specifiers = ["0.172.4"]
+specifiers = ["0.173.0"]
 
 [tools.hugo."platforms.linux-x64"]
-checksum = "sha256:e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14"
+checksum = "sha256:9fbb26f0856f77526827852818a34afd336b7739cbb48a9780177741dd596f22"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585379"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367204"
 
 [tools.hugo."platforms.macos-arm64"]
-checksum = "sha256:d32965a69a149b006b2ae404092cf992e02f37e00e7aa1b01f889dda4e90cd22"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_darwin-universal.pkg"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585625"
+checksum = "sha256:8050f4a6eeb88ce20849ceefcf8888cfc490ea3cbef27531de43aa5d7f054539"
+checksum_source = "mise-versions"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.0/hugo_0.173.0_darwin-universal.pkg"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/922367737"
 
 [[tools.node]]
 version = "26.15.1"

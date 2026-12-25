@@ -1,6 +1,6 @@
 [tools]
 # Builds the site.
-hugo = "0.172.4"
+hugo = "0.173.0"
 # Runs Wrangler, Cloudflare's deploy tool. Workers Builds uses its own Node.js.
 node = "26.15.1"
 # Keep it the same as packageManager in package.json; Renovate bumps both, and
