@@ -60,14 +60,13 @@ serve-cloudflare` applies them.
 ## Deploy
 
 Pushing to `main` deploys through Workers Builds (Cloudflare's GitHub
-integration), and pull requests get a preview address. No Cloudflare API token
-is stored in GitHub. Its settings are in the Cloudflare dashboard:
+integration). Pull requests are only checked, by CI. No Cloudflare API token is
+stored in GitHub. Its settings are in the Cloudflare dashboard:
 
 | Setting | Value |
 | --- | --- |
 | Build command | `bin/cloudflare-build` |
 | Deploy command | `npx wrangler deploy` |
-| Preview command | `npx wrangler preview` |
 
 The build command installs the Hugo release in `mise.lock`, builds the site and
 runs the site checks, so a failed check stops the deploy.
