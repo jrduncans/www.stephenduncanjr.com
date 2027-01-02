@@ -35,7 +35,7 @@ local linters = new Mapping<String, Step> {
   }
 
   // Secrets and spelling (spelling limited to code, like the hygiene steps)
-  ["gitleaks"] = (Builtins.gitleaks) { scan = "staged" }
+  ["betterleaks"] = (Builtins.betterleaks) { scan = "staged" }
   ["typos"] = (Builtins.typos) { glob = codeFiles }
 
   // Shell
@@ -66,7 +66,7 @@ hooks {
     steps {
       // Secrets in any pushed commit, including one a later commit removes. hk
       // fails a push of several refs at once: push one at a time.
-      ["gitleaks"] = (Builtins.gitleaks) { scan = "commits" }
+      ["betterleaks"] = (Builtins.betterleaks) { scan = "commits" }
       // The full production build plus address, link and content checks.
       // The glob matches every file, so it is skipped when no files are pushed (remote branch deletion).
       ["check_site"] = new Step {
